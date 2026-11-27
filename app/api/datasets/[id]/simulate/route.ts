@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import Groq from "groq-sdk";
+import { getGroqClient } from "@/lib/groq";
 import { getDb } from "@/lib/mongodb";
 import { MOCK_USER } from "@/lib/mockUser";
 
 const PYTHON_SERVICE_URL = process.env.PYTHON_SERVICE_URL || "http://localhost:8000";
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 export async function POST(
   req: NextRequest,
@@ -75,6 +74,7 @@ Before simulation → After simulation:
 
 Write 3–4 sentences in plain, jargon-free English. Explain: (1) in simple words what each changed parameter actually means for the data, (2) why the anomaly count and risk score changed the way they did, (3) whether this scenario is better or worse than the original, and (4) what practical action or insight this suggests. Do not use bullet points — write as a short paragraph.`;
 
+      const groq = getGroqClient();
       const completion = await groq.chat.completions.create({
         model: "llama-3.3-70b-versatile",
         messages: [{ role: "user", content: prompt }],

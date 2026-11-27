@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import Groq from "groq-sdk";
-
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+import { getGroqClient } from "@/lib/groq";
 
 interface FarmerContext {
   name: string;
@@ -54,6 +52,7 @@ ${weather ? `Current Weather: ${weather.temperature}°C, ${weather.condition}, H
       ? `किसान की जानकारी:\n${contextBlock}\n\nप्रश्न: ${question}`
       : `Farmer context:\n${contextBlock}\n\nQuestion: ${question}`;
 
+    const groq = getGroqClient();
     const completion = await groq.chat.completions.create({
       model: "llama-3.3-70b-versatile",
       messages: [

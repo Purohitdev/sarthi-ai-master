@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import Groq from "groq-sdk";
-
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+import { getGroqClient } from "@/lib/groq";
 
 interface WeatherCurrent {
   temperature: number;
@@ -44,6 +42,7 @@ export async function POST(req: NextRequest) {
     }
 
     const prompt = buildPrompt(farmer, weather);
+    const groq = getGroqClient();
 
     const completion = await groq.chat.completions.create({
       model: "llama-3.3-70b-versatile",

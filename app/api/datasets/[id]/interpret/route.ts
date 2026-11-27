@@ -1,12 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import Groq from "groq-sdk";
+import { getGroqClient } from "@/lib/groq";
 import { getDb } from "@/lib/mongodb";
 import { MOCK_USER } from "@/lib/mockUser";
 import type { Analytics, AIReport, LinkedFarmer } from "@/types";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
-
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 export async function POST(
   _req: NextRequest,
@@ -47,6 +45,7 @@ export async function POST(
 
     const prompt = buildPrompt(dataset.originalName as string, analytics, linkedFarmer, weather);
 
+    const groq = getGroqClient();
     const completion = await groq.chat.completions.create({
       model: "llama-3.3-70b-versatile",
       messages: [{ role: "user", content: prompt }],

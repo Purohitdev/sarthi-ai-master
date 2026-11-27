@@ -23,6 +23,9 @@ export async function GET() {
     return NextResponse.json({ reports });
   } catch (err) {
     console.error("Reports list error:", err);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : "Internal server error" },
+      { status: 500 }
+    );
   }
 }

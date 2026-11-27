@@ -24,7 +24,7 @@ export async function GET() {
   } catch (err) {
     console.error("Datasets list error:", err);
     return NextResponse.json(
-      { error: "Internal server error" },
+      { error: err instanceof Error ? err.message : "Internal server error" },
       { status: 500 }
     );
   }

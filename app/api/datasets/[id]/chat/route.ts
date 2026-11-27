@@ -1,9 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import Groq from "groq-sdk";
+import { getGroqClient } from "@/lib/groq";
 import { getDb } from "@/lib/mongodb";
 import { MOCK_USER } from "@/lib/mockUser";
-
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 const LANG_INSTRUCTIONS: Record<string, string> = {
   "en-IN": "Respond in clear, concise English.",
@@ -65,6 +63,7 @@ ${langInstruction}`;
       { role: "user" as const, content: message },
     ];
 
+    const groq = getGroqClient();
     const completion = await groq.chat.completions.create({
       model: "llama-3.3-70b-versatile",
       messages: [{ role: "system", content: systemPrompt }, ...messages],
