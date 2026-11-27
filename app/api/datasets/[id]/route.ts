@@ -25,7 +25,7 @@ export async function GET(
   } catch (err) {
     console.error("Dataset fetch error:", err);
     return NextResponse.json(
-      { error: "Internal server error" },
+      { error: err instanceof Error ? err.message : "Internal server error" },
       { status: 500 }
     );
   }
@@ -49,7 +49,7 @@ export async function DELETE(
   } catch (err) {
     console.error("Dataset delete error:", err);
     return NextResponse.json(
-      { error: "Internal server error" },
+      { error: err instanceof Error ? err.message : "Internal server error" },
       { status: 500 }
     );
   }
